@@ -71,8 +71,14 @@ export async function POST(request: Request) {
 
   const body = await request.json()
   const { fullName, email, country, message } = body;
+  const normalizedMessage = message == null ? "" : message;
 
-  let testValidation = contactSchema.safeParse({fullName, email, country, message})
+  let testValidation = contactSchema.safeParse({
+    fullName,
+    email,
+    country,
+    message: normalizedMessage,
+  })
 
     if (!testValidation.success) {
       return Response.json({ success: false, error: "Validation error" }, { status: 400 });
@@ -89,7 +95,7 @@ export async function POST(request: Request) {
     await client.query(
       `INSERT INTO contacts (full_name, email, country, message)
       VALUES ($1, $2, $3, $4)`,
-      [fullName, email, country, message ?? null]
+      [fullName, email, country, normalizedMessage]
     );
 
     return Response.json({ message: "Added data to database" });

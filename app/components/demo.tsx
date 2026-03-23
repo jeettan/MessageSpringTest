@@ -28,11 +28,12 @@ export default function Demo() {
       return;
     }
 
+    const trimmedMessage = message.trim();
     const payload = {
       fullName: fullName.trim().replace(/\s+/g, " "),
       email: email.trim(),
       country: country.trim(),
-      message: message.trim() || null,
+      ...(trimmedMessage ? { message: trimmedMessage } : {}),
     };
 
     try {
