@@ -71,7 +71,7 @@ export async function POST(request: Request) {
 
   const body = await request.json()
   const { fullName, email, country, message } = body;
-  const normalizedMessage = message == null ? "" : message;
+  const normalizedMessage = message == null ? "" : message; //change null values into blank if nothing is sent over
 
   let testValidation = contactSchema.safeParse({
     fullName,
